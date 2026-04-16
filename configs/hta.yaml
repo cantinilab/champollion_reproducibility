@@ -1,0 +1,112 @@
+slurm:
+  prepro_time: "02:00:00"
+  iot_time: "20:00:00"
+  baseline_time:
+    seurat: "20:00:00"
+    midas: "20:00:00"
+  mem: 20_000
+  cpus_per_task: 8 # >10 means 2 GPUs for jz V100 and >8 means 2 GPUs for jz A100
+  jz_gpu_partition: "#SBATCH -C a100"
+  qos_dev: False
+
+preprocessing:
+  processed_path: null #"data/multi_opp_processed_prior_costs.h5mu"
+  spl_frac: 1.
+  splits:
+    uniform:
+      train_frac: .6
+      seed: 333
+      allowed_ctps:
+        bridge: null
+        rna: null
+        atac: null
+
+  celltypes: null
+
+  batches: null
+
+  QC:
+    rna:
+      min_cells: 15
+      min_features: 5
+    atac:
+      min_cells: 15
+      min_features: 5
+  prior_n_pcs: 100
+
+run:
+  input_choice:
+    rna:
+      entry: "drvi"
+      n_features: null
+    atac:
+      entry: "drvi"
+      n_features: null
+    use_prior: True
+
+  iOT:
+    warm_start: False
+    optim_method: "adam"
+    problem:
+      use_keops: True #todo: use keops for large datasets
+      epsilon: 1.
+      gamma: 0.01
+      lamb: 20.
+      tau: 1.
+      semi_discrete: True
+      regularization: "lasso"
+      #rank: 50
+    train:
+      max_iter: 300000
+      lr: 0.001 # doesn't matter if we use l-bfgs
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: True
+      gradient_norm_tol: null
+      wandb_log: True
+    predict:
+      tau: 1
+      max_iter_sink: 1000
+      log_n_steps: 10
+  eval:
+    cell_type_order:
+      "annotation_level_1": null
+      "annotation_figure_1": null
+    n_samples: null
+    plot_ctp_ub: False
+    eval_train: False
+    lbl_names: ["annotation_level_1", "annotation_figure_1"]
+    keops: True
+
+clean:
+  rm_cost: True
+  rm_A: False
+  rm_potentials: False
+  rm_plan: True
+  rm_data: True
+  rm_feature_names: True
+  rm_baseline_outputs: True
+
+variants: {#"pca": {"input_choice": {"rna": {"entry": "pca"},
+           #                         "atac": {"entry": "pca"}}},
+           #"harmony": { "input_choice": { "rna": { "entry": "harmony" },
+           #                               "atac": { "entry": "harmony" } } },
+           #"drvi": { "input_choice": { "rna": { "entry": "drvi" },
+           #                               "atac": { "entry": "drvi" } } },
+           #"scVI_16": {"input_choice": {"rna": {"entry": "X_scVI_16"},
+           #                              "atac": {"entry": "X_scVI_16"}}},
+           #"scVI_32": { "input_choice": { "rna": { "entry": "X_scVI_32" },
+           #                               "atac": { "entry": "X_scVI_32" } } },
+           #"scVI_64": { "input_choice": { "rna": { "entry": "X_scVI_64" },
+           #                               "atac": { "entry": "X_scVI_64" } } }
+}
+
+grid: {
+  #"iOT|problem|tau": [1., 0.97],
+  #"iOT|problem|regularization": ["lasso", "ridge"],
+  #"iOT|problem|semi_discrete": [True, False],
+  #"iOT|problem|gamma": [0., 0.01, 0.1, 1.], #, 10.]
+  #"iOT|problem|use_keops": [ True, False ],
+  #"iOT|train|gradient_norm_tol": [null, 0.001],
+}

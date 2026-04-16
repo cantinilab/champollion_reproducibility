@@ -1,0 +1,151 @@
+slurm:
+  prepro_time: "00:30:00"
+  iot_time: "01:50:00"
+  baseline_time:
+    seurat: "01:00:00"
+    midas: "01:50:00"
+  mem: 60000
+  cpus_per_task: 10 # this means one GPUs
+  jz_gpu_partition: "#SBATCH -C v100-32g" # "#SBATCH -C a100"
+  qos_dev: True
+
+preprocessing:
+  processed_path: null #"data/multi_opp_processed_prior_costs.h5mu"
+  spl_frac: .2
+  splits:
+    unbalanced_diff:
+      train_frac: .5
+      seed: 333
+      allowed_ctps:
+        bridge: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells"]
+        rna: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+               "naive B cells"]
+        atac: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+                "CD56 (bright) NK cells"]
+      sample: null
+    #unbalanced_final:
+    #  train_frac: .5
+    #  seed: 333
+    #  allowed_ctps:
+    #    bridge: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #              "naive CD4 T cells", "intermediate monocytes"]
+    #    rna: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #           "naive CD4 T cells" ]
+    #    atac: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #            "intermediate monocytes" ]
+    #  sample: null
+        #rna:
+        #  "naive CD4 T cells": 400
+        #atac:
+        #  "intermediate monocytes": 200
+    #incomplete_hard:
+    #  train_frac: .5
+    #  seed: 333
+    #  allowed_ctps:
+    #    bridge: ["classical monocytes", "memory CD4 T cells", "naive CD8 T cells"]
+    #    rna: ["classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #          "CD56 (dim) NK cells", "CD56 (bright) NK cells"]
+    #    atac: ["classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #          "CD56 (dim) NK cells", "CD56 (bright) NK cells"]
+    #incomplete_easy:
+    #  train_frac: .5
+    #  allowed_ctps:
+    #    bridge: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells" ]
+    #    rna: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #           "memory B cells", "CD56 (bright) NK cells" ]
+    #    atac: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #            "memory B cells", "CD56 (bright) NK cells" ]
+    #unbalanced_1:
+    #  train_frac: .5
+    #  allowed_ctps:
+    #    bridge: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells" ]
+    #    rna: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #           "memory B cells", "naive B cells"]
+    #    atac: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #            "CD56 (bright) NK cells", "CD56 (dim) NK cells" ]
+    #unbalanced_2:
+    #  train_frac: .5
+    #  allowed_ctps:
+    #    bridge: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells" ]
+    #    rna: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #           "naive CD4 T cells" ]
+    #    atac: [ "classical monocytes", "memory CD4 T cells", "naive CD8 T cells",
+    #            "CD56 (bright) NK cells", "CD56 (dim) NK cells" ]
+
+
+  celltypes: null
+  batches: null
+  QC:
+    rna:
+      min_cells: 15
+      min_features: 5
+    atac:
+      min_cells: 15
+      min_features: 5
+  prior_n_pcs: 100
+
+run:
+  input_choice:
+    rna:
+      entry: "pca"
+      n_features: 8_000
+    atac:
+      entry: "pca"
+      n_features: 30_000
+    use_prior: True
+  iOT:
+    warm_start: False
+    optim_method: "adam"
+    problem:
+      use_keops: False
+      epsilon: 1.
+      gamma: 100.
+      lamb: 20.
+      tau: 1.
+      semi_discrete: True
+      regularization: "lasso"
+      #rank: 50
+    train:
+      max_iter: 300_000
+      lr: 0.001 # doesn't matter if we use l-bfgs
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: True
+      gradient_norm_tol: 0.001
+    predict:
+      tau: 1
+      max_iter_sink: 1000
+      log_n_steps: 10
+  eval:
+    cell_type_order: ["CD56 (bright) NK cells", "CD56 (dim) NK cells", "MAIT T cells",
+                      "effector CD8 T cells", "memory CD4 T cells", "naive CD4 T cells",
+                      "naive CD8 T cells", "classical monocytes",
+                      "intermediate monocytes",  "non-classical monocytes",
+                      "myeloid DC", "plasmacytoid DC", "memory B cells",
+                      "naive B cells"]
+    n_samples: null
+    plot_ctp_ub: False
+
+clean:
+  rm_cost: False
+  rm_A: False
+  rm_potentials: False
+  rm_plan: False
+  rm_data: True
+  rm_feature_names: True
+  rm_baseline_outputs: False
+
+variants: {#"Adam_0.001": {"iOT": {"optim_method": "adam",
+           #                       "train": {"lr": 0.001,
+           #                                 "f_tol": 1e-6,
+           #                                 "log_n_steps": 40}}},
+           #"L-BFGS": {"iOT": {"optim_method": "l-bfgs"}},
+           }
+
+grid: {"iOT|problem|gamma": [0., 0.001, 0.01, 0.1, 1., 10000.],
+       #"iOT|predict|tau": [1., 0.99, 0.97, 0.95, 0.9],
+       #"iOT|problem|lamb": [0., 20., 50., 100.]
+       #"iOT|problem|semi_discrete": [ True, False ],
+}
+

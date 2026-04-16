@@ -1,0 +1,141 @@
+slurm:
+  prepro_time: "02:00:00"
+  iot_time: "02:00:00"
+  baseline_time:
+    seurat: "20:00:00"
+    midas: "20:00:00"
+  mem: 50_000 # this only concerns maestro jobs
+  cpus_per_task: 10
+  jz_gpu_partition: "#SBATCH -C v100-32g" # "#SBATCH -C a100"
+  qos_dev: True
+
+
+preprocessing:
+  processed_path: null #"/lustre/fswork/projects/rech/izc/upw43fo/semi-paired/exp_results/cite_opp/keops_full_batch_test_mem_v0/data_processed.h5mu"
+  spl_frac: .3
+  splits:
+    uniform:
+      train_frac: .8
+      seed: 333
+      allowed_ctps:
+        bridge: null
+        rna: null
+        adt: null
+  celltypes: null
+    #rna: ["CD4+ T activated", "CD4+ T naive", "pDC"]
+    #adt: ["CD4+ T activated", "CD4+ T naive", "pDC"]
+  batches:
+    rna: ['s3d6'] #['s1d1', 's1d2', 's1d3', 's2d1', 's2d4', 's2d5', 's3d1', 's3d6',
+          #'s3d7', 's4d1', 's4d8', 's4d9']
+    adt: ['s3d6'] #['s1d1', 's1d2', 's1d3', 's2d1', 's2d4', 's2d5', 's3d1', 's3d6',
+          #'s3d7', 's4d1', 's4d8', 's4d9']
+  QC:
+    rna:
+      min_cells: 0
+      min_features: 5
+    adt:
+      min_cells: 15
+      min_features: 5
+  gene_prot_names: { 'CD11a': 'ITGAL', 'CD11c': 'ITGAX', 'CD123': 'IL3RA', 'CD14': 'CD14', 'CD16': 'FCGR3A',
+                     'CD161': 'KLRB1', 'CD19': 'CD19', 'CD25': 'IL2RA', 'CD27': 'CD27', 'CD28': 'CD28',
+                     'CD3': 'CD3G', 'CD38': 'CD38', 'CD4': 'CD4', 'CD45RA': 'PTPRC', 'CD45RO': 'PTPRC',
+                     'CD56': 'NCAM1', 'CD69': 'CD69', 'CD79b': 'CD79B', 'CD86': 'CD86', 'CD47': 'CD47',
+                     'CD48': 'CD48', 'CD40': 'CD40', 'CD52': 'CD52', 'CD33': 'CD33', 'CD7': 'CD7',
+                     'CD44': 'CD44', 'TIGIT': 'TIGIT', 'CD5': 'CD5', 'KLRG1': 'KLRG1', 'CD1c': 'CD1C',
+                     'CD1d': 'CD1D', 'CD58': 'CD58', 'CX3CR1': 'CX3CR1', 'CD24': 'CD24', 'CD244': 'CD244',
+                     'CD163': 'CD163', 'CD83': 'CD83', 'CD2': 'CD2', 'CD226': 'CD226', 'CD81': 'CD81',
+                     'CD22': 'CD22', 'CD63': 'CD63', 'CD36': 'CD36', 'CD72': 'CD72', 'CD93': 'CD93',
+                     'CD9': 'CD9', 'HLA-E': 'HLA-E', 'CD82': 'CD82', 'CD101': 'CD101', 'CD11b': 'ITGAM',
+                     'CD127': 'IL7R', 'CD141': 'THBD', 'CD172a': 'SIRPA', 'CD185': 'CXCR5', 'CD21': 'CR2',
+                     'CD278': 'ICOS', 'CD304': 'NRP1', 'CD319': 'SLAMF7', 'CD39': 'ENTPD1',
+                     'HLA-DR': 'HLA-DRA', 'IgD': 'IGHD', 'IgM': 'IGHM', 'CD192': 'CCR2', 'CD71': 'TFRC',
+                     'CD95': 'FAS', 'CD270': 'TNFRSF14', 'CD155': 'PVR', 'CD112': 'NECTIN2',
+                     'CD154': 'CD40LG', 'CD8': 'CD8A', 'HLA-A-B-C': [ 'HLA-A', 'HLA-B', 'HLA-C' ],
+                     'CD105': 'ENG', 'CD49f': 'ITGA6', 'CD194': 'CCR4', 'CD20': 'MS4A1', 'CD335': 'NCR1',
+                     'CD31': 'PECAM1', 'CD195': 'CCR5', 'CD32': 'FCGR2A', 'CD196': 'CCR6', 'CD103': 'ITGAE',
+                     'CD62L': 'SELL', 'CD152': 'CTLA4', 'CD223': 'LAG3', 'CD107a': 'LAMP1',
+                     'CD134': 'TNFRSF4', 'CD64': 'FCGR1A', 'CD314': 'KLRK1', 'CD35': 'CR1', 'CD272': 'BTLA',
+                     'integrinB7': 'ITGB7', 'CD268': 'TNFRSF13C', 'CD42b': 'GP1BA', 'CD54': 'ICAM1',
+                     'CD119': 'IFNGR1', 'CD122': 'IL2RB', 'FceRIa': 'FCER1A', 'CD137': 'TNFRSF9',
+                     'CD124': 'IL4R', 'CD13': 'ANPEP', 'CD29': 'ITGB1', 'CD18': 'ITGB2', 'CD45': 'PTPRC',
+                     'CD26': 'DPP4', 'CD115': 'CSF1R', 'CD49a': 'ITGA1', 'CD49d': 'ITGA4', 'CD73': 'NT5E',
+                     'CD352': 'SLAMF6', 'CD94': 'KLRD1', 'CD162': 'SELPLG', 'CD85j': 'LILRB1',
+                     'CD23': 'FCER2', 'CD328': 'SIGLEC7', 'CD88': 'C5AR1', 'CD303': 'CLEC4C', 'TCR': 'TRAC' }
+
+run:
+  input_choice:
+    rna:
+      entry: "norm"
+      n_features: 4000
+    adt:
+      entry: "norm"
+      n_features: null
+    use_prior: True
+
+  iOT:
+    warm_start: False
+    optim_method: "adam"
+    problem:
+      use_keops: False #todo: use keops for large datasets
+      epsilon: 1.
+      gamma: 0.001
+      lamb: 20.
+      tau: 1.
+      semi_discrete: True
+      regularization: "lasso"
+      #rank: 50
+    train:
+      max_iter: 300000
+      lr: 0.001 # doesn't matter if we use l-bfgs
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: True
+      gradient_norm_tol: null
+      wandb_log: True
+    predict:
+      tau: 1
+      max_iter_sink: 1000
+      log_n_steps: 10
+  eval:
+    cell_type_order: {"celltype": ['HSC', 'Lymph prog', 'G/M prog', 'MK/E prog', 'Proerythroblast',
+                      'Erythroblast', 'Normoblast', 'Reticulocyte',
+                      'CD14+ Mono', 'CD16+ Mono', 'cDC1', 'cDC2', 'pDC',
+                      'Naive CD20+ B', 'Transitional B', 'B1 B', 'Plasma cell',
+                      'Plasmablast',
+                      'T prog cycling', 'CD4+ T naive', 'CD4+ T', 'CD4+ T activated',
+                      'CD8+ T naive', 'CD8+ T', 'T reg', 'ILC1', 'ILC', 'NK',
+                      'gdT', 'MAIT', 'dnT']}
+    n_samples: null
+    plot_ctp_ub: False
+    lbl_names: ["celltype"]
+
+clean:
+  rm_cost: False
+  rm_A: False
+  rm_potentials: False
+  rm_plan: False
+  rm_data: False
+  rm_feature_names: True
+  rm_baseline_outputs: False
+
+variants: {#"scaled": {"input_choice": {"rna": {"entry": "scaled"},
+           #                         "adt": {"entry": "scaled"}}},
+           #"norm": { "input_choice": { "rna": { "entry": "norm" },
+           #                              "adt": { "entry": "norm" } } },
+           #"pca": {"input_choice": {"rna": {"entry": "pca"},
+           #                         "adt": {"entry": "pca"}}},
+           #"harmony": { "input_choice": { "rna": { "entry": "harmony" },
+           #                               "adt": { "entry": "harmony" } } },
+           #"scVI_16_harmony": {"input_choice": {"rna": {"entry": "X_scVI_16"},
+           #                              "adt": {"entry": "harmony"}}},
+           #"scVI_32_harmony": { "input_choice": { "rna": { "entry": "X_scVI_32" },
+           #                               "adt": { "entry": "harmony" } } },
+           #"scVI_64_harmony": { "input_choice": { "rna": { "entry": "X_scVI_64" },
+           #                               "adt": { "entry": "harmony" } } }
+              }
+
+grid: {
+  #"iOT|problem|gamma": [0., 0.01, 1.],
+  #"input_choice|use_prior": [True, False],
+}

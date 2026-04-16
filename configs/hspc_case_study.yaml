@@ -1,0 +1,84 @@
+slurm:
+  prepro_time: "02:00:00"
+  iot_time: "03:50:00"
+  baseline_time:
+    seurat: "20:00:00"
+    midas: "20:00:00"
+  mem: 30_000 # this only concerns maestro jobs
+  cpus_per_task: 5
+  jz_gpu_partition: "#SBATCH -C v100-32g" # "#SBATCH -C a100"
+  qos_dev: False
+
+
+preprocessing:
+  processed_path: "data/hspc_case_study/ready_mdata.h5mu"
+
+run:
+  input_choice:
+    rna:
+      entry: "norm"
+      n_features: null
+    adt:
+      entry: "norm"
+      n_features: null
+    use_prior: False # because there is none for train, and we precomputed it for test
+
+  iOT:
+    warm_start: False
+    optim_method: "adam"
+    problem:
+      use_keops: False #todo: use keops for large datasets
+      epsilon: 1.
+      gamma: 0.001
+      lamb: 20.
+      tau: 1.
+      semi_discrete: True
+      regularization: "lasso"
+      #rank: 50
+    train:
+      max_iter: 300000
+      lr: 0.001 # doesn't matter if we use l-bfgs
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: True
+      gradient_norm_tol: null
+      wandb_log: True
+    predict:
+      tau: 1
+      max_iter_sink: 1000
+      log_n_steps: 10
+      eps: 0.05
+      prior_weight: .5
+  eval:
+    eval_train: True
+    train_cell_type_order: ["HSC", "Lymph prog", "G/M prog", "MK/E prog",
+                            "Proerythroblast", "Erythroblast", "pDC", "cDC2",
+                            "Transitional B"]
+
+clean:
+  rm_cost: False
+  rm_A: False
+  rm_potentials: False
+  rm_plan: False
+  rm_data: False
+  rm_feature_names: True
+  rm_baseline_outputs: False
+
+variants: {#"features": {"input_choice": {"rna": {"entry": "norm"},
+           #                              "adt": {"entry": "norm"}}},
+           #"harmony": { "input_choice": { "rna": { "entry": "harmony" },
+           #                               "adt": { "entry": "harmony" } } },
+           #"scVI_16_harmony": {"input_choice": {"rna": {"entry": "X_scVI_16"},
+           #                              "adt": {"entry": "harmony"}}},
+           #"scVI_32_harmony": { "input_choice": { "rna": { "entry": "X_scVI_32" },
+           #                               "adt": { "entry": "harmony" } } },
+           #"scVI_64_harmony": { "input_choice": { "rna": { "entry": "X_scVI_64" },
+           #                               "adt": { "entry": "harmony" } } }
+              }
+
+grid: {
+  "iOT|problem|gamma": [0., 0.01, 0.1, 1.],
+  #"iOT|predict|prior_weight": [0., 0.25, 0.5, 0.75],
+  #"iOT|predict|eps": [0.01, 0.05],
+}

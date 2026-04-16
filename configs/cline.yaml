@@ -1,0 +1,81 @@
+slurm:
+  prepro_time: "00:03:00"
+  iot_time: "00:15:00"
+  seurat_time: "00:05:00"
+  mem: 60000
+  cpus_per_task: 10 # this means one GPUs
+  jz_gpu_partition: "#SBATCH -C v100-32g" # "#SBATCH -C a100"
+  qos_dev: true
+
+preprocessing:
+  processed_path: null #"data/multi_opp_processed_prior_costs.h5mu"
+  spl_frac: 1.
+  splits:
+    uniform:
+      train_frac: .6
+      allowed_ctps:
+        bridge: null
+        rna: null
+        atac: null
+  celltypes: null
+  batches: null
+  QC:
+    rna:
+      min_cells: 15
+      min_features: 5
+    atac:
+      min_cells: 15
+      min_features: 5
+  prior_n_pcs: 100
+
+run:
+  input_choice:
+    rna:
+      entry: "pca"
+      n_features: 8000
+    atac:
+      entry: "pca"
+      n_features: 30000
+    use_prior: True
+  iOT:
+    warm_start: False
+    optim_method: "adam"
+    problem:
+      use_keops: False
+      epsilon: 1.
+      gamma: 10000.
+      lamb: 20.
+      tau: 1.
+      semi_discrete: False
+      regularization: "lasso"
+      #rank: 50
+    train:
+      max_iter: 300000
+      lr: 0.001 # doesn't matter if we use l-bfgs
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: True
+      gradient_norm_tol: 0.001
+  eval:
+    cell_type_order: null
+
+clean:
+  rm_cost: True
+  rm_A: True
+  rm_plan: False
+  rm_data: True
+  rm_feature_names: True
+  rm_seurat_outputs: True
+
+variants: {#"Adam_0.001": {"iOT": {"optim_method": "adam",
+           #                       "train": {"lr": 0.001,
+           #                                 "f_tol": 1e-6,
+           #                                 "log_n_steps": 40}}},
+           #"L-BFGS": {"iOT": {"optim_method": "l-bfgs"}},
+           }
+
+grid: {#"iOT|problem|gamma": [500., 1000.],
+       #"iOT|problem|tau": [1., 0.99, 0.9],
+}
+
