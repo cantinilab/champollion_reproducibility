@@ -1,0 +1,244 @@
+# A-matrix analysis: settings from sensitivity_A_v0/v1, restricted to the published gamma values.
+slurm:
+  prepro_time: 02:00:00
+  iot_time: 02:00:00
+  baseline_time:
+    seurat: '20:00:00'
+    midas: '20:00:00'
+  mem: 50000
+  cpus_per_task: 10
+  jz_gpu_partition: '#SBATCH -C v100-32g'
+  qos_dev: true
+preprocessing:
+  processed_path: null
+  spl_frac: 0.3
+  splits:
+    uniform:
+      train_frac: 0.8
+      seed: 333
+      allowed_ctps:
+        bridge: null
+        rna: null
+        adt: null
+  celltypes: null
+  batches:
+    rna:
+    - s3d6
+    adt:
+    - s3d6
+  QC:
+    rna:
+      min_cells: 0
+      min_features: 5
+    adt:
+      min_cells: 15
+      min_features: 5
+  gene_prot_names:
+    CD11a: ITGAL
+    CD11c: ITGAX
+    CD123: IL3RA
+    CD14: CD14
+    CD16: FCGR3A
+    CD161: KLRB1
+    CD19: CD19
+    CD25: IL2RA
+    CD27: CD27
+    CD28: CD28
+    CD3: CD3G
+    CD38: CD38
+    CD4: CD4
+    CD45RA: PTPRC
+    CD45RO: PTPRC
+    CD56: NCAM1
+    CD69: CD69
+    CD79b: CD79B
+    CD86: CD86
+    CD47: CD47
+    CD48: CD48
+    CD40: CD40
+    CD52: CD52
+    CD33: CD33
+    CD7: CD7
+    CD44: CD44
+    TIGIT: TIGIT
+    CD5: CD5
+    KLRG1: KLRG1
+    CD1c: CD1C
+    CD1d: CD1D
+    CD58: CD58
+    CX3CR1: CX3CR1
+    CD24: CD24
+    CD244: CD244
+    CD163: CD163
+    CD83: CD83
+    CD2: CD2
+    CD226: CD226
+    CD81: CD81
+    CD22: CD22
+    CD63: CD63
+    CD36: CD36
+    CD72: CD72
+    CD93: CD93
+    CD9: CD9
+    HLA-E: HLA-E
+    CD82: CD82
+    CD101: CD101
+    CD11b: ITGAM
+    CD127: IL7R
+    CD141: THBD
+    CD172a: SIRPA
+    CD185: CXCR5
+    CD21: CR2
+    CD278: ICOS
+    CD304: NRP1
+    CD319: SLAMF7
+    CD39: ENTPD1
+    HLA-DR: HLA-DRA
+    IgD: IGHD
+    IgM: IGHM
+    CD192: CCR2
+    CD71: TFRC
+    CD95: FAS
+    CD270: TNFRSF14
+    CD155: PVR
+    CD112: NECTIN2
+    CD154: CD40LG
+    CD8: CD8A
+    HLA-A-B-C:
+    - HLA-A
+    - HLA-B
+    - HLA-C
+    CD105: ENG
+    CD49f: ITGA6
+    CD194: CCR4
+    CD20: MS4A1
+    CD335: NCR1
+    CD31: PECAM1
+    CD195: CCR5
+    CD32: FCGR2A
+    CD196: CCR6
+    CD103: ITGAE
+    CD62L: SELL
+    CD152: CTLA4
+    CD223: LAG3
+    CD107a: LAMP1
+    CD134: TNFRSF4
+    CD64: FCGR1A
+    CD314: KLRK1
+    CD35: CR1
+    CD272: BTLA
+    integrinB7: ITGB7
+    CD268: TNFRSF13C
+    CD42b: GP1BA
+    CD54: ICAM1
+    CD119: IFNGR1
+    CD122: IL2RB
+    FceRIa: FCER1A
+    CD137: TNFRSF9
+    CD124: IL4R
+    CD13: ANPEP
+    CD29: ITGB1
+    CD18: ITGB2
+    CD45: PTPRC
+    CD26: DPP4
+    CD115: CSF1R
+    CD49a: ITGA1
+    CD49d: ITGA4
+    CD73: NT5E
+    CD352: SLAMF6
+    CD94: KLRD1
+    CD162: SELPLG
+    CD85j: LILRB1
+    CD23: FCER2
+    CD328: SIGLEC7
+    CD88: C5AR1
+    CD303: CLEC4C
+    TCR: TRAC
+run:
+  input_choice:
+    rna:
+      entry: scaled
+      n_features: 4000
+    adt:
+      entry: scaled
+      n_features: null
+    use_prior: false
+  iOT:
+    warm_start: false
+    optim_method: adam
+    problem:
+      use_keops: false
+      epsilon: 1.0
+      gamma: 0.01
+      lamb: 20.0
+      tau: 1.0
+      semi_discrete: true
+      regularization: lasso
+    train:
+      max_iter: 300000
+      lr: 0.001
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: true
+      gradient_norm_tol: null
+      wandb_log: true
+    predict:
+      tau: 1
+      max_iter_sink: 1000
+      log_n_steps: 10
+  eval:
+    cell_type_order:
+      celltype:
+      - HSC
+      - Lymph prog
+      - G/M prog
+      - MK/E prog
+      - Proerythroblast
+      - Erythroblast
+      - Normoblast
+      - Reticulocyte
+      - CD14+ Mono
+      - CD16+ Mono
+      - cDC1
+      - cDC2
+      - pDC
+      - Naive CD20+ B
+      - Transitional B
+      - B1 B
+      - Plasma cell
+      - Plasmablast
+      - T prog cycling
+      - CD4+ T naive
+      - CD4+ T
+      - CD4+ T activated
+      - CD8+ T naive
+      - CD8+ T
+      - T reg
+      - ILC1
+      - ILC
+      - NK
+      - gdT
+      - MAIT
+      - dnT
+    n_samples: null
+    plot_ctp_ub: false
+    lbl_names:
+    - celltype
+  test_mode: false
+clean:
+  rm_cost: true
+  rm_A: false
+  rm_potentials: true
+  rm_plan: false
+  rm_data: false
+  rm_feature_names: true
+  rm_baseline_outputs: false
+variants: {}
+grid:
+  iOT|problem|gamma:
+  - 0.005
+  - 0.01
+  - 0.05
+  - 0.1
+  - 0.5

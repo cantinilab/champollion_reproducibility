@@ -1,0 +1,18 @@
+# A-matrix analysis: settings from sensitivity_A_v0/v1, restricted to the published gamma values.
+exp_name: sensitivity_A
+ds:
+- cite_opp
+prepared_splits:
+- sensitivity_A_5pct
+- sensitivity_A_10pct
+- sensitivity_A_25pct
+- sensitivity_A_50pct
+- sensitivity_A_75pct
+- sensitivity_A_100pct
+seeds:
+- 822
+description: Published A-matrix stability and precision comparisons; six nested bridges,
+  five gamma values, seed 822.
+run_baselines: []
+test_mode: false
+use_gpu: true
