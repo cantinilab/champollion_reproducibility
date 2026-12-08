@@ -25,6 +25,8 @@ from benchmark.plots import plot_ctype_dist_mtx, plot_full_dist_mtx, plot_confus
 from benchmark.preprocessing import load_data, preprocess_mdata, get_rna_gene_act
 from benchmark.baselines.seurat_runner import SeuratRunner
 from benchmark.baselines.midas import MidasRunner
+from benchmark.baselines.scmomat import ScMoMaTRunner
+from benchmark.baselines.multivi import MultiVIRunner
 
 
 def make_tensor(array, device, float=True):
@@ -778,7 +780,8 @@ def baseline_wrap(baseline, run_cfg, split_name: int, save_path: str, data_path:
      y_train_mask,
      labels,
      x_test_pairs,
-     y_test_pairs) = extract_split_data(data_path=data_path)
+     y_test_pairs) = extract_split_data(data_path=data_path,
+                                        lbl_names=run_cfg.eval.lbl_names)
 
     for mod in mdata.mod:
         # in case you're loading preprocessed data
@@ -792,6 +795,37 @@ def baseline_wrap(baseline, run_cfg, split_name: int, save_path: str, data_path:
                                        y_pair_mask=y_train_mask,
                                        seed=seed,
                                        rm_data=True)
+    elif baseline == "scconfluence":
+        from benchmark.baselines.scconfluence import ScConfluenceRunner
+
+        baseline_runner = ScConfluenceRunner(save_dir=save_path,
+                                             x_pair_mask=x_train_mask,
+                                             y_pair_mask=y_train_mask,
+                                             seed=seed,
+                                             wandb_run=wandb_run,
+                                             rm_data=True,
+                                             gene_prot_names=run_cfg.gene_prot_names
+                                             if "gene_prot_names" in run_cfg else None)
+    elif baseline == "scmomat":
+        baseline_runner = ScMoMaTRunner(save_dir=save_path,
+                                        x_pair_mask=x_train_mask,
+                                        y_pair_mask=y_train_mask,
+                                        seed=seed,
+                                        wandb_run=wandb_run,
+                                        rm_data=True,
+                                        gene_prot_names=run_cfg.gene_prot_names
+                                        if "gene_prot_names" in run_cfg else None,
+                                        params=run_cfg.scmomat
+                                        if "scmomat" in run_cfg else None)
+    elif baseline == "multivi":
+        baseline_runner = MultiVIRunner(save_dir=save_path,
+                                        x_pair_mask=x_train_mask,
+                                        y_pair_mask=y_train_mask,
+                                        seed=seed,
+                                        wandb_run=wandb_run,
+                                        rm_data=True,
+                                        params=run_cfg.multivi
+                                        if "multivi" in run_cfg else None)
     else:
         baseline_runner = MidasRunner(save_dir=save_path,
                                       x_pair_mask=x_train_mask,
@@ -803,17 +837,20 @@ def baseline_wrap(baseline, run_cfg, split_name: int, save_path: str, data_path:
     baseline_runner.run()
     print("Finished running baseline method. Now evaluating")
     # Evaluate baseline
+    baseline_eval_cfg = dict(run_cfg.eval)
+    baseline_eval_cfg.pop("keops", None)
+    baseline_eval_cfg.pop("eval_train", None)
     eval_baseline_wrap(save_path=save_path, custom_ctp_pred=(baseline == "seurat"),
                        second_modality=modalities[1], labels=labels,
                        x_test_pairs=x_test_pairs,
                        y_test_pairs=y_test_pairs, x_paired_mask=x_train_mask,
-                       y_paired_mask=y_train_mask, **run_cfg.eval)
+                       y_paired_mask=y_train_mask, **baseline_eval_cfg)
 
 
 def eval_baseline_wrap(save_path, second_modality, custom_ctp_pred,
                        labels, x_test_pairs, y_test_pairs, x_paired_mask,
                        y_paired_mask, n_samples=None, cell_type_order=None,
-                       plot_ctp_ub=False):
+                       plot_ctp_ub=False, lbl_names=None):
     x_test_mask, y_test_mask, x_test_pairs, y_test_pairs, x_spl_idx, y_spl_idx = (
         subsample_eval(
         x_mask=~x_paired_mask, y_mask=~y_paired_mask,
@@ -909,13 +946,13 @@ def eval_baseline_wrap(save_path, second_modality, custom_ctp_pred,
         x_ctp_order = get_ctp_order(ctp_order=cell_type_order[annot_name],
                                     labels=x_labels)
         y_ctp_order = get_ctp_order(ctp_order=cell_type_order[annot_name],
-                                    xlabels=y_labels)
+                                    labels=y_labels)
         plots[f"Ctp {annot_name} distance"] = (
             plot_ctype_dist_mtx(heat_mtx=-distance, celltypes=x_labels,
                                 ctypes_ordered=x_ctp_order,
                                 celltypes_2=y_labels,
                                 ctypes_ordered_2=y_ctp_order,
-                                reduction="median",
+                                reduction="median", cbar_label="Median -distance",
                                 save_path=os.path.join(save_path,
                                                        f"{annot_name}_distance.png")))
     # log metrics
@@ -974,7 +1011,8 @@ def post_clean_wrap(root_path, run_jobs_dict, split_data_dict, rm_data, save_spl
                 return
         for save_path, job in run_jobs_dict.items():
             run_dir = Path(save_path).parts[-3]
-            if run_dir not in ["run_seurat", "run_midas"]:
+            if run_dir not in ["run_seurat", "run_midas", "run_scconfluence",
+                               "run_scmomat", "run_multivi"]:
                 slurm_run_logs_dir = Path(save_path).parent.parent.parent / "iot_slurm_logs"
                 if rm_plan:
                     try:

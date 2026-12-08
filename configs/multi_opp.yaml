@@ -4,6 +4,9 @@ slurm:
   baseline_time:
     seurat: "20:00:00"
     midas: "20:00:00"
+    scmomat: "20:00:00"
+    scconfluence: "20:00:00"
+    multivi: "20:00:00"
   mem: 20_000
   cpus_per_task: 10 # >10 means 2 GPUs for jz V100 and >8 means 2 GPUs for jz A100
   jz_gpu_partition: "#SBATCH -C v100-32g" # "#SBATCH -C a100"

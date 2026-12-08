@@ -4,6 +4,9 @@ slurm:
   baseline_time:
     seurat: "01:00:00"
     midas: "01:50:00"
+    scmomat: "01:50:00"
+    scconfluence: "01:00:00"
+    multivi: "01:50:00"
   mem: 60000
   cpus_per_task: 10 # this means one GPUs
   jz_gpu_partition: "#SBATCH -C v100-32g" # "#SBATCH -C a100"

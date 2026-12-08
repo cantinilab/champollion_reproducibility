@@ -175,7 +175,8 @@ def full_exp_wrap(exp_root_path, cfg, data_name, prepro_time, use_gpu, cluster,
         cfg.clean.rm_data = False
     if len(run_baselines) > 0:
         for baseline in run_baselines:
-            assert baseline in ["midas", "seurat"], \
+            assert baseline in ["midas", "seurat", "scconfluence", "scmomat",
+                                "multivi"], \
                 f"Baseline {baseline} not supported"
         save_cfg = cfg.copy()
         del save_cfg.run.iOT
@@ -192,8 +193,7 @@ def full_exp_wrap(exp_root_path, cfg, data_name, prepro_time, use_gpu, cluster,
             # add preprocessing params to run cfg so that they are logged
             for run_cfg_name, run_cfg in run_cfgs.items():
                 for key, val in cfg.preprocessing.items():
-                    if key != "gene_prot_names":
-                        run_cfg[key] = val
+                    run_cfg[key] = val
 
             baseline_exct = get_exct(log_path=os.path.join(exp_root_path,
                                                            f"{baseline}_slurm_logs"),

@@ -4,6 +4,9 @@ slurm:
   baseline_time:
     seurat: "20:00:00"
     midas: "20:00:00"
+    scmomat: "20:00:00"
+    scconfluence: "20:00:00"
+    multivi: "20:00:00"
   mem: 50_000 # this only concerns maestro jobs
   cpus_per_task: 10
   jz_gpu_partition: "#SBATCH -C v100-32g" # "#SBATCH -C a100"
