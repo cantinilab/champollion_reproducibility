@@ -1,0 +1,6 @@
+dataset,split_name,method,seed,gamma,tau,LTA,source_file
+MOp,batch_145_hvg,CHAMPOLLION,822,0.01,0.5,0.8998262536427046,exp_results/from_pasteur/MOp/bench_us_v1/lta_tau_check/per_seed_lta.csv
+MOp,batch_145_hvg,CHAMPOLLION,1356,0.01,0.5,0.9013000412769244,exp_results/from_pasteur/MOp/bench_us_v1/lta_tau_check/per_seed_lta.csv
+MOp,batch_145_hvg,CHAMPOLLION,4027,0.01,0.5,0.9004147535590157,exp_results/from_pasteur/MOp/bench_us_v1/lta_tau_check/per_seed_lta.csv
+MOp,batch_145_hvg,CHAMPOLLION,7503,0.01,0.5,0.9010483851242568,exp_results/from_pasteur/MOp/bench_us_v1/lta_tau_check/per_seed_lta.csv
+MOp,batch_145_hvg,CHAMPOLLION,8459,0.01,0.5,0.9010173115293548,exp_results/from_pasteur/MOp/bench_us_v1/lta_tau_check/per_seed_lta.csv

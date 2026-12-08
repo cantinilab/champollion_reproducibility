@@ -1,0 +1,14 @@
+# Use as configs/main.yaml with the adjacent dataset config, then python exp_script.py.
+exp_name: lambda_grid
+ds:
+- cite_opp
+prepared_splits:
+- split_smallest
+- split_1.0
+seeds:
+- 822
+description: 'Published OP Cite lambda/gamma grid: RNA PCA / CLR ADT, 40 fits, seed
+  822.'
+run_baselines: []
+test_mode: false
+use_gpu: true

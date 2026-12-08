@@ -1,0 +1,128 @@
+{
+  "format_version": 1,
+  "umap_parameters": {
+    "n_neighbors": 15,
+    "min_dist": 0.2,
+    "random_state": 0
+  },
+  "software_versions": {
+    "scanpy": "1.10.3",
+    "anndata": "0.11.4",
+    "numpy": "2.0.2",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "matplotlib": "3.9.2",
+    "seaborn": "0.13.2",
+    "umap-learn": "0.5.7",
+    "pynndescent": "0.5.13",
+    "numba": "0.60.0",
+    "scikit-learn": "1.5.2"
+  },
+  "sources": {
+    "dataset_path": "data/pbmc_all/incomplete.h5mu",
+    "dataset_file_size_bytes": 5180422907,
+    "dataset_note": "Only cell IDs, paired_mask, celltype, and RNA X_pca were read; the full H5MU was not hashed.",
+    "n_test_cells": {
+      "rna": 3244,
+      "atac": 3244
+    },
+    "test_cell_type_counts": {
+      "rna": {
+        "classical monocytes": 911,
+        "memory CD4 T cells": 766,
+        "naive CD8 T cells": 715,
+        "CD56 (dim) NK cells": 452,
+        "CD56 (bright) NK cells": 400
+      },
+      "atac": {
+        "classical monocytes": 911,
+        "memory CD4 T cells": 766,
+        "naive CD8 T cells": 715,
+        "CD56 (dim) NK cells": 452,
+        "CD56 (bright) NK cells": 400
+      }
+    },
+    "file_sha256": {
+      "exp_results/from_pasteur/pbmc_all/final_bench_us_v0/wandb/offline-run-20250826_102549-tqm5a3q7/files/config.yaml": "0c9d7414b5b84148af1b3965dd98e2d2a4d570b95109e0639f1c3973f45f7171",
+      "exp_results/from_pasteur/pbmc_all/final_bench_us_v0/iot-_gamma[0.01]/incomplete/seed_1356/test_plan.npy": "af0f04c67760e866bc5e08e93a8fd25e9d8896e9846bf7abf2d6a64f736ffb82",
+      "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/wandb/offline-run-20250826_102315-0f2kndsq/files/config.yaml": "ee5c17752dd79b58f69f33b84aedaf1b5efff7090fd6e6ca4f66906bd7ad2f76",
+      "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/run_midas/incomplete/seed_7503/latents_mod1.csv": "3c89c941d97184039a87fc232423ae8053eab277cfd4544dfa3c6939e2048c7b",
+      "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/run_midas/incomplete/seed_7503/latents_mod2.csv": "bd09d438ccf1247befeebec154f8ca3fbb58ef3bdb29efb0d79902d9eafef401",
+      "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/wandb/offline-run-20250826_102309-ji2v8563/files/config.yaml": "f90d4b69d0bd74fd75ad7eea45f95f92aca2d8bed3059f9eb14880507af08d2a",
+      "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/run_seurat/incomplete/seed_822/latents_mod1.csv": "b4974c10cd3d5dd5dfd0dfd4624e0e4687de7f59d9c8acfa53a0b3a9d376fa74",
+      "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/run_seurat/incomplete/seed_822/latents_mod2.csv": "dc37360271b5ec38506f0fc0bbeab809e27d379dfaa9013c8481aacb29919bcf",
+      "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/wandb/offline-run-20261106_062533-1sx67wvx/files/config.yaml": "852a46cd79f37f2c69eb4c9febe52567ec5757488ed8353dcf07bd2a1a40bcc8",
+      "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/run_multivi/incomplete/seed_822/latents_mod1.csv": "a05ad6a3e34fe87b8b126fc7a183422f16d8f77de1052bfa52f02a11ea6aef51",
+      "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/run_multivi/incomplete/seed_822/latents_mod2.csv": "28e2451e273acc5f2000c377235b1ac9e1beee4876f611820d2a3ea2c7d1ce34",
+      "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/wandb/offline-run-20261106_062545-s3mz2o54/files/config.yaml": "d81b443a18c492eb9143a469c2e37d95cb83f8818f83b3ce68e92f55320ba6c5",
+      "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/run_scmomat/incomplete/seed_822/latents_mod1.csv": "22ee521ae3375f8ef435de355c6252378ee10a45bfc2d28a7b1de4670f0faf68",
+      "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/run_scmomat/incomplete/seed_822/latents_mod2.csv": "0418305269dcd0eb162da94dcd93ea037d14a10c7c81c05e13877a65cfdacac3",
+      "exp_results/from_pasteur/pbmc_all/final_bench_scconfluence_v0/wandb/offline-run-20261104_020808-byu54wc9/files/config.yaml": "a95c3c8dc7a195b1bf1f5de1e15280838c048e900df419427210319f58763432",
+      "exp_results/from_pasteur/pbmc_all/final_bench_scconfluence_v0/run_scconfluence/incomplete/seed_822/latents_mod1.csv": "222001a01aa34160b8d8a21ce2e8af5fec9399d458ef81c272db70c5a6f16026",
+      "exp_results/from_pasteur/pbmc_all/final_bench_scconfluence_v0/run_scconfluence/incomplete/seed_822/latents_mod2.csv": "0328ee2a978e6c75034d05e41263dd37ff9430d7586bd1c2ac780ea8bd115ab9"
+    },
+    "runs": {
+      "CHAMPOLLION": {
+        "run_id": "tqm5a3q7",
+        "config_path": "exp_results/from_pasteur/pbmc_all/final_bench_us_v0/wandb/offline-run-20250826_102549-tqm5a3q7/files/config.yaml",
+        "dataset": "pbmc_all",
+        "split_name": "incomplete",
+        "seed": 1356,
+        "baseline_name": null,
+        "iOT.problem.gamma": 0.01,
+        "iOT.problem.lamb": 20.0,
+        "iOT.problem.epsilon": 1.0,
+        "input_choice.rna.entry": "pca",
+        "input_choice.atac.entry": "pca"
+      },
+      "MIDAS": {
+        "run_id": "0f2kndsq",
+        "config_path": "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/wandb/offline-run-20250826_102315-0f2kndsq/files/config.yaml",
+        "dataset": "pbmc_all",
+        "split_name": "incomplete",
+        "seed": 7503,
+        "baseline_name": "midas"
+      },
+      "Seurat": {
+        "run_id": "ji2v8563",
+        "config_path": "exp_results/from_pasteur/pbmc_all/final_bench_baselines_v0/wandb/offline-run-20250826_102309-ji2v8563/files/config.yaml",
+        "dataset": "pbmc_all",
+        "split_name": "incomplete",
+        "seed": 822,
+        "baseline_name": "seurat"
+      },
+      "MultiVI": {
+        "run_id": "1sx67wvx",
+        "config_path": "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/wandb/offline-run-20261106_062533-1sx67wvx/files/config.yaml",
+        "dataset": "pbmc_all",
+        "split_name": "incomplete",
+        "seed": 822,
+        "baseline_name": "multivi"
+      },
+      "scMoMaT": {
+        "run_id": "s3mz2o54",
+        "config_path": "exp_results/from_pasteur/pbmc_all/final_bench_multivi_scmomat_v1/wandb/offline-run-20261106_062545-s3mz2o54/files/config.yaml",
+        "dataset": "pbmc_all",
+        "split_name": "incomplete",
+        "seed": 822,
+        "baseline_name": "scmomat"
+      },
+      "scConfluence": {
+        "run_id": "byu54wc9",
+        "config_path": "exp_results/from_pasteur/pbmc_all/final_bench_scconfluence_v0/wandb/offline-run-20261104_020808-byu54wc9/files/config.yaml",
+        "dataset": "pbmc_all",
+        "split_name": "incomplete",
+        "seed": 822,
+        "baseline_name": "scconfluence"
+      }
+    },
+    "cell_order": "Held-out RNA in dataset order, followed by held-out ATAC in dataset order.",
+    "seurat_ids": "Only the terminal |RNA or |ATAC suffix was stripped for ID validation; rows were not reordered.",
+    "projection": "plan / plan.sum(axis=0)[None, :], transposed and multiplied by held-out RNA PCA.",
+    "legacy_midas_note": "The preserved qualitative panel uses final_bench_baselines_v0, not the newer quantitative MIDAS experiment."
+  },
+  "file_sha256": {
+    "pbmc_plan.npz": "10a16610411f333ca13a8b7d0ee987beb503f393a168e5652b436d64dd3653ed",
+    "pbmc_umaps.npz": "0e623d6789be4bec441e1266070500e93d4014ed18504293ebc324c6dbb1e25b"
+  }
+}

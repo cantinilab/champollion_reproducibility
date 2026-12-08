@@ -1,0 +1,7 @@
+condition,tau,gamma,mean_accuracy,source_file
+Full configuration,0.5,0.01,0.8998262536427045,exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.01]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv
+Balanced transport,1.0,0.01,0.5600595138275299,exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.01]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_1/metrics.csv
+PCA instead of Harmony,0.5,0.01,0.6780423567269478,exp_results/from_pasteur/MOp/bench_us_v0/iot-pca_gamma[0.01]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv
+Without prior,0.5,0.01,0.8251628496169096,exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.01]_gradient_norm_tol[None]_use_prior[False]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv
+γ = 1,0.5,1.0,0.7326118957154968,exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[1.0]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv
+No sparse regularization,0.5,0.0,0.8663620501842355,exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.0]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv

@@ -1,0 +1,22 @@
+# Use as configs/main.yaml with the adjacent dataset config, then python exp_script.py.
+exp_name: final_bench_us
+ds:
+- cite_opp
+prepared_splits:
+- split_smallest
+- split_0.05
+- split_0.1
+- split_0.2
+- split_0.4
+- split_0.7
+- split_1.0
+seeds:
+- 822
+- 1356
+- 7503
+- 4027
+- 8459
+description: 'Published OP Cite gamma sensitivity: seven bridge sizes, five seeds.'
+run_baselines: []
+test_mode: false
+use_gpu: true

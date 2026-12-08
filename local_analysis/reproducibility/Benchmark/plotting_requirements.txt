@@ -1,0 +1,11 @@
+# Offline benchmark plotting notebooks; tested with Python 3.12
+numpy==2.0.2
+pandas==2.2.3
+matplotlib==3.9.2
+scanpy==1.10.3
+anndata==0.11.4
+seaborn==0.13.2
+ipykernel==7.0.0
+jinja2==3.1.4
+
+# Optional source exports use the full repository environment (W&B, PyYAML, h5py).

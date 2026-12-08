@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute the mouse-cortex CHAMPOLLION LTA used in the main benchmark.
+"""Compute the mouse-cortex CHAMPOLLION LTA used in the benchmark and ablations.
 
 After fitting with configs/MOp.yaml and configs/MOp_main.yaml:
     python evaluate_mop_lta.py --experiment exp_results/MOp/bench_us_v0
@@ -10,6 +10,9 @@ float32 evaluation follows the five-seed analysis used for the paper; CUDA
 can be requested with --device cuda. A is loaded without fitting.
 
 The paper_evaluation section of configs/MOp.yaml sets reference tau=0.5.
+For ablations, use --config configs/ablations/mop/MOp.yaml and select the
+fitted --variant. --reference-tau 1 evaluates balanced transport on the
+same fitted A; it does not change training or the original pipeline outputs.
 Each direction has its own plan with query tau=1. All unpaired query cells
 are scored, including types absent from the reference. Per-seed LTA is the
 equal-weight mean of the two directional accuracies; the figure reports
@@ -54,6 +57,8 @@ def main():
     parser.add_argument("--data", type=Path, default=Path("data/MOp/batch_145_hvg.h5mu"))
     parser.add_argument("--config", type=Path, default=Path("configs/MOp.yaml"))
     parser.add_argument("--variant", default="iot-")
+    parser.add_argument("--reference-tau", type=float,
+                        help="Override paper_evaluation.reference_tau for this evaluation only")
     parser.add_argument("--seeds", type=int, nargs="+", help="Default: all seeds in the saved meta_cfg.yml")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
@@ -73,6 +78,11 @@ def main():
     meta = OmegaConf.load(experiment / "meta_cfg.yml")
     configs = OmegaConf.load(experiment / "run_cfgs.yml")
     preset = OmegaConf.load(config_path)
+    from benchmark.grid_utils import format_run_cfgs
+    expected_configs = format_run_cfgs(preset)
+    if args.variant not in expected_configs:
+        raise ValueError(f"Variant {args.variant!r} is not defined by {config_path}")
+    expected_cfg = expected_configs[args.variant]
     cfg = configs[args.variant]
     seeds = list(meta.seeds) if args.seeds is None else args.seeds
     if not seeds or len(set(seeds)) != len(seeds) or not set(seeds) <= set(meta.seeds):
@@ -82,13 +92,13 @@ def main():
     if meta.test_mode or cfg.get("test_mode", False):
         raise ValueError("The supplied experiment is a test-mode run")
     for key in ("input_choice",):
-        if cfg[key] != preset.run[key]:
+        if cfg[key] != expected_cfg[key]:
             raise ValueError(f"Fitted {key} differs from the published MOp configuration")
     for key in ("optim_method", "problem", "train"):
-        if cfg.iOT[key] != preset.run.iOT[key]:
+        if cfg.iOT[key] != expected_cfg.iOT[key]:
             raise ValueError(f"Fitted iOT.{key} differs from the published MOp configuration")
     evaluation = preset.paper_evaluation
-    tau = float(evaluation.reference_tau)
+    tau = float(evaluation.reference_tau if args.reference_tau is None else args.reference_tau)
     max_iter_sink = int(evaluation.max_iter_sink)
     sink_tol = float(evaluation.sink_tol)
     log_n_steps = int(evaluation.log_n_steps)

@@ -1,0 +1,237 @@
+{
+  "description": "Frozen data for the published benchmark and sensitivity/ablation panels.",
+  "source_repository": "semi_paired",
+  "tables": {
+    "benchmark.csv": {
+      "rows": 359,
+      "source": "local_analysis/reproducibility/Benchmark/bench_figure_reproduction/revised_quant_metric_data/benchmark.csv",
+      "source_sha256": "f99b4e0523e8769d5ac307b630ea475de1fac1cb45c0325aa31709a0f10e40c2",
+      "columns": [
+        "dataset",
+        "split_name",
+        "method",
+        "seed",
+        "gamma",
+        "LTA",
+        "FOSCTTM",
+        "n_paired",
+        "run_id",
+        "run_url",
+        "group",
+        "lta_source"
+      ]
+    },
+    "cite_gamma.csv": {
+      "rows": 173,
+      "source": "local_analysis/reproducibility/Benchmark/bench_figure_reproduction/revised_quant_metric_data/cite_gamma.csv",
+      "source_sha256": "c97a1ce815dd557b04040f7929bbb59081d54c4a9a4be939d77196bc21dbc666",
+      "columns": [
+        "dataset",
+        "split_name",
+        "method",
+        "seed",
+        "gamma",
+        "LTA",
+        "FOSCTTM",
+        "n_paired",
+        "run_id",
+        "run_url",
+        "group",
+        "lta_source"
+      ]
+    },
+    "cite_embeddings.csv": {
+      "rows": 6,
+      "source": "local_analysis/reproducibility/Benchmark/bench_figure_reproduction/revised_quant_metric_data/cite_embeddings.csv",
+      "source_sha256": "224b79fe81fc47ec91dfb5afbf16f4072dc4e39cc56cd6c53b5fd44cbfb3c91c",
+      "columns": [
+        "dataset",
+        "split_name",
+        "method",
+        "seed",
+        "gamma",
+        "LTA",
+        "FOSCTTM",
+        "n_paired",
+        "run_id",
+        "run_url",
+        "group",
+        "lta_source",
+        "lambda",
+        "rna_input",
+        "other_input"
+      ]
+    },
+    "cite_lambda_gamma.csv": {
+      "rows": 40,
+      "source": "local_analysis/reproducibility/Benchmark/bench_figure_reproduction/revised_quant_metric_data/cite_lambda_gamma.csv",
+      "source_sha256": "dadd0d8a7b7b24e4cac3616aafcf0b470827c8d25cc41fbeff19a17476103ab7",
+      "columns": [
+        "dataset",
+        "split_name",
+        "method",
+        "seed",
+        "gamma",
+        "LTA",
+        "FOSCTTM",
+        "n_paired",
+        "run_id",
+        "run_url",
+        "group",
+        "lta_source",
+        "lambda",
+        "rna_input",
+        "other_input"
+      ]
+    },
+    "mop_relaxed.csv": {
+      "rows": 5,
+      "source": "local_analysis/reproducibility/Benchmark/bench_figure_reproduction/revised_quant_metric_data/mop_relaxed.csv",
+      "source_sha256": "8ee7e5d64e4ae737a661465aa030f7568ee35e70d2dccf6e576d56fc6c1bb89b",
+      "columns": [
+        "dataset",
+        "split_name",
+        "method",
+        "seed",
+        "gamma",
+        "tau",
+        "LTA",
+        "source_file"
+      ]
+    },
+    "mop_ablation.csv": {
+      "rows": 6,
+      "source": "local_analysis/reproducibility/Benchmark/bench_figure_reproduction/revised_quant_metric_data/mop_ablation.csv",
+      "source_sha256": "b23820640f1987cb660f72f8fbdaf652a543549ecdfa826b355e4137816f4350",
+      "columns": [
+        "condition",
+        "tau",
+        "gamma",
+        "mean_accuracy",
+        "source_file"
+      ]
+    },
+    "pbmc_stress.csv": {
+      "rows": 25,
+      "source": "local_analysis/reproducibility/Benchmark/bench_figure_reproduction/revised_quant_metric_data/pbmc_stress.csv",
+      "source_sha256": "dcdf03f7be2360b855e317696d7d2dc3f4556ebc3cdbde8d779194c57e3b5129",
+      "columns": [
+        "retained_pct",
+        "tau",
+        "direction",
+        "accuracy",
+        "seed",
+        "gamma",
+        "converged",
+        "sinkhorn_checked_error",
+        "source_file"
+      ]
+    }
+  },
+  "wandb": {
+    "project": "jsamaran-Institut Pasteur/semi-paired",
+    "retrieved_at_utc": "2026-12-05T16:14:18.647854+00:00",
+    "metric_definitions": {
+      "CHAMPOLLION LTA": "test_acc_celltype, otherwise historical test_acc; plan-mass label transfer",
+      "Seurat LTA": "mean(test_x2y_acc, test_y2x_knn_acc), preferring _celltype keys",
+      "Embedding baseline LTA": "test_knn_acc_celltype, otherwise test_knn_acc",
+      "FOSCTTM": "test_foscttm; naturally unpaired MOp has no FOSCTTM",
+      "Directions": "All reported main metrics average the two transfer directions"
+    },
+    "split_counts": {
+      "cite_opp": {
+        "split_smallest": 500,
+        "split_0.05": 2280,
+        "split_0.1": 4560,
+        "split_0.2": 9121,
+        "split_0.4": 18242,
+        "split_0.7": 31924,
+        "split_1.0": 45607
+      },
+      "multi_opp": {
+        "split_smallest": 500,
+        "split_0.05": 1673,
+        "split_0.1": 3346,
+        "split_0.2": 6692,
+        "split_0.4": 13384,
+        "split_0.7": 23422,
+        "split_1.0": 33460
+      }
+    },
+    "scconfluence_OP": "Only split_smallest; plotted as a horizontal median reference",
+    "skipped_runs": [
+      {
+        "run_id": "cixafuhy",
+        "group": "cite_opp_final_bench_us_v0",
+        "dataset": "cite_opp",
+        "split_name": "split_0.05",
+        "method": "CHAMPOLLION",
+        "seed": 822,
+        "gamma": 0.1,
+        "state": "finished",
+        "reason": "Missing finite [0, 1] metric: ['test_acc_celltype', 'test_acc']"
+      },
+      {
+        "run_id": "5nvxdkw5",
+        "group": "cite_opp_final_bench_us_v0",
+        "dataset": "cite_opp",
+        "split_name": "split_0.1",
+        "method": "CHAMPOLLION",
+        "seed": 1356,
+        "gamma": 0.1,
+        "state": "finished",
+        "reason": "Missing finite [0, 1] metric: ['test_acc_celltype', 'test_acc']"
+      }
+    ]
+  },
+  "local": {
+    "generated_at_utc": "2026-12-05T16:14:32.531482+00:00",
+    "definitions": {
+      "mop": "Equal-weight directional mean of transport-mass LTA; all held-out queries.",
+      "pbmc": "ATAC-to-RNA transport-mass accuracy from the original composition tau grid."
+    },
+    "source_sha256": {
+      "exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.01]_gradient_norm_tol[None]_use_prior[False]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv": "26dd71b04f0f556b6ee4c5a85b0b73d2e824b6ef2b937e5aecd24b849497f2e8",
+      "exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.01]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv": "438ea208a705d04df346729866422387642069fb46324f78c6b33da2d856c3ad",
+      "exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.01]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_1/metrics.csv": "e294ba581fe862d6885ea1c1904d70045ea9756c66dc3bbc86516f99ca3ad587",
+      "exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[0.0]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv": "4f06e070cf97d37c96f533617dcd88fc4b93635e4386d2474a5c2c111d36584a",
+      "exp_results/from_pasteur/MOp/bench_us_v0/iot-harmony_gamma[1.0]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv": "93d1ef9139b5d8bb5f0d25d8026cbd43b8eba58c11fad3a590c26f64f43999a4",
+      "exp_results/from_pasteur/MOp/bench_us_v0/iot-pca_gamma[0.01]_gradient_norm_tol[None]_use_prior[True]/batch_145_hvg/seed_822/semi_relaxed_tau_grid/tau_0.5/metrics.csv": "7df09c6ee116631016451f977e27c9f4dc251bb54aef27c8724ff5bfb0ca780b",
+      "exp_results/from_pasteur/MOp/bench_us_v1/lta_tau_check/per_seed_lta.csv": "158a9790347fc1db4cc671402b6c87ef78b24a63df9ed60820cb0282677bf0ff",
+      "exp_results/from_pasteur/pbmc_all/pbmc_composition_tau_grid/metrics.csv": "198acfc251f0de81bed74dd1b9e852990560846ebca4cc9bd3b37599b8253f39"
+    }
+  },
+  "mop_evaluation": {
+    "tau_reference": 0.5,
+    "tau_query": 1,
+    "gamma": 0.01,
+    "lambda": 20.0,
+    "inputs": "Harmony / Harmony",
+    "sink_tol": 1e-05,
+    "max_iter_sink": 1000,
+    "accuracy_population": "all held-out queries, including types absent from reference",
+    "direction_definition": "source of labels -> query modality",
+    "fitted_A_sha256_by_seed": {
+      "822": "14e9615ccf987cfad0793e94e79aa38f03793a2fcb5b04f42bf8921a0aade5e7",
+      "1356": "477e1cc9b3dc8df1e1a87d26225b5c5af7746963a3e2cc5adda601ce8a79c877",
+      "4027": "305befff48111c6e294139ee1068d1a48d6acf31a898da3bfee983e3756a8466",
+      "7503": "814e466d247f10e0dd31d855c2b6c346e37fd69d11a67abdfbf71e6319342160",
+      "8459": "c83deaa2cbba381f16d3d39a1dc92ec3315b3d3436f34d2d49de73dfa8e27614"
+    }
+  },
+  "pbmc_evaluation": {
+    "A_sha256": "78eba9a7110ca9a51e841b2b779cd37c2b4c0efd1df00086692cfe6114551490",
+    "sink_tol": 1e-05,
+    "accuracy_population": "query cell type present in opposite modality",
+    "note": "Original sweep retained, including unconverged 100% / tau=1. No diagnostic substitutions."
+  },
+  "file_sha256": {
+    "benchmark.csv": "f99b4e0523e8769d5ac307b630ea475de1fac1cb45c0325aa31709a0f10e40c2",
+    "cite_embeddings.csv": "224b79fe81fc47ec91dfb5afbf16f4072dc4e39cc56cd6c53b5fd44cbfb3c91c",
+    "cite_gamma.csv": "c97a1ce815dd557b04040f7929bbb59081d54c4a9a4be939d77196bc21dbc666",
+    "cite_lambda_gamma.csv": "dadd0d8a7b7b24e4cac3616aafcf0b470827c8d25cc41fbeff19a17476103ab7",
+    "mop_ablation.csv": "3cd735850887717fb6835f3ad399b16ccec3843c32ae1e8981b3b8c766c9bfd0",
+    "mop_relaxed.csv": "ff57b361c44c354530b487381d1b559fa501e4ca424cfb3b77e5bbefd5175344",
+    "pbmc_stress.csv": "5b3f37c958561fa5999b12348a5e7b2f942ff9b54aa3c0a3a21c379ccec045b6"
+  }
+}

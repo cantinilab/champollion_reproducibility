@@ -1,0 +1,100 @@
+# Supp. sensitivity panel (b); original final_bench_us_v0 settings.
+# Prepared splits only. Use as configs/cite_opp.yaml with the adjacent main.yaml.
+slurm:
+  prepro_time: 02:00:00
+  iot_time: '20:00:00'
+  baseline_time:
+    seurat: '20:00:00'
+    midas: '20:00:00'
+  mem: 150000
+  cpus_per_task: 20
+  jz_gpu_partition: '#SBATCH -C v100-32g'
+  qos_dev: false
+preprocessing: {}
+run:
+  input_choice:
+    rna:
+      entry: pca
+      n_features: null
+    adt:
+      entry: norm
+      n_features: null
+    use_prior: true
+  iOT:
+    warm_start: false
+    optim_method: adam
+    problem:
+      use_keops: true
+      epsilon: 1.0
+      gamma: 0.01
+      lamb: 20.0
+      tau: 1.0
+      semi_discrete: true
+      regularization: lasso
+    train:
+      max_iter: 300000
+      lr: 0.001
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: true
+      gradient_norm_tol: null
+      wandb_log: true
+    predict:
+      tau: 1
+      max_iter_sink: 1000
+      log_n_steps: 10
+      tau_x: null
+      tau_y: null
+  eval:
+    cell_type_order:
+    - HSC
+    - Lymph prog
+    - G/M prog
+    - MK/E prog
+    - Proerythroblast
+    - Erythroblast
+    - Normoblast
+    - Reticulocyte
+    - CD14+ Mono
+    - CD16+ Mono
+    - cDC1
+    - cDC2
+    - pDC
+    - Naive CD20+ B
+    - Transitional B
+    - B1 B
+    - Plasma cell
+    - Plasmablast
+    - T prog cycling
+    - CD4+ T naive
+    - CD4+ T
+    - CD4+ T activated
+    - CD8+ T naive
+    - CD8+ T
+    - T reg
+    - ILC1
+    - ILC
+    - NK
+    - gdT
+    - MAIT
+    - dnT
+    n_samples: null
+    plot_ctp_ub: false
+  test_mode: false
+clean:
+  rm_cost: false
+  rm_A: false
+  rm_potentials: false
+  rm_plan: false
+  rm_data: false
+  rm_feature_names: true
+  rm_baseline_outputs: false
+variants: {}
+grid:
+  iOT|problem|gamma:
+  - 0.0
+  - 0.001
+  - 0.01
+  - 0.1
+  - 1.0
