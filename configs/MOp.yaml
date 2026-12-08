@@ -1,0 +1,87 @@
+# Prepared by local_analysis/reproducibility/Benchmark/create_MOp_dataset.py.
+# Use configs/MOp_main.yaml as configs/main.yaml with the existing exp_script.py.
+# The standard pipeline saves balanced predictions. The paper's directional
+# semi-relaxed LTA is produced afterwards by evaluate_mop_lta.py (settings below).
+slurm:
+  prepro_time: "02:00:00"
+  iot_time: "20:00:00"
+  baseline_time:
+    seurat: "20:00:00"
+    midas: "20:00:00"
+    scmomat: "20:00:00"
+    scconfluence: "20:00:00"
+    multivi: "20:00:00"
+  mem: 70_000
+  cpus_per_task: 8
+  jz_gpu_partition: "#SBATCH -C v100-32g"
+  qos_dev: False
+
+# Load prepared_splits directly; keep an empty mapping for baseline submission.
+preprocessing: {}
+
+
+run:
+  input_choice:
+    rna: {entry: "harmony", n_features: null}
+    atac: {entry: "harmony", n_features: null}
+    use_prior: True
+  # Starting parameters follow the existing Multi-OPP configuration.
+  iOT:
+    warm_start: False
+    optim_method: "adam"
+    problem:
+      use_keops: True
+      epsilon: 1.
+      gamma: 0.01
+      lamb: 20.
+      tau: 1.
+      semi_discrete: True
+      regularization: "lasso"
+    train:
+      max_iter: 300000
+      lr: 0.001
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: True
+      gradient_norm_tol: null
+      wandb_log: True
+    predict:
+      tau: 1  # Balanced prediction within the standard fitting pipeline.
+      tau_x: null
+      tau_y: null
+      max_iter_sink: 1000
+      log_n_steps: 10
+  eval:
+    cell_type_order:
+      # Excitatory, inhibitory, glial/immune, vascular; Mis last.
+      celltype: ["L2/3", "L4/5", "L6", "NP", "Clau", "CR",
+                 "Pvalb", "Sst", "Npy", "CGE", "Serpinf1", "Meis2",
+                 "Astro", "OPC", "Oligo", "MGC",
+                 "Endo", "Peri", "SMC", "VLMC", "Mis"]
+    lbl_names: ["celltype"]
+    n_samples: null
+    eval_train: True
+    plot_ctp_ub: False
+    keops: False
+
+  test_mode: False
+
+clean:
+  rm_cost: True
+  rm_A: False
+  rm_potentials: False
+  rm_plan: True
+  rm_data: False
+  rm_feature_names: True
+  rm_baseline_outputs: False
+
+variants: {}
+grid: {}
+
+# Used only by evaluate_mop_lta.py; training and the fitted A remain unchanged.
+paper_evaluation:
+  reference_tau: 0.5
+  max_iter_sink: 1000
+  sink_tol: 1.0e-5
+  log_n_steps: 10

@@ -1,0 +1,18 @@
+# Use this file as configs/main.yaml before running python exp_script.py.
+# To run baselines, set run_baselines to the desired method names.
+exp_name: bench_us
+ds:
+- MOp
+prepared_splits:
+- batch_145_hvg
+seeds:
+- 822
+- 1356
+- 7503
+- 4027
+- 8459
+description: 'Mouse cortex main benchmark: Harmony inputs, prior, gamma=0.01, five
+  seeds. Run evaluate_mop_lta.py for the paper LTA.'
+run_baselines: []
+test_mode: false
+use_gpu: true

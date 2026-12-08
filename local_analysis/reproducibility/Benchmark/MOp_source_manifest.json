@@ -1,0 +1,67 @@
+{
+  "repository": "https://github.com/PeterZZQ/scMoMaT",
+  "commit": "dbd954de4b1be415cdea543baf2856df0fda6992",
+  "source_directory": "data/real/MOp_5batches",
+  "files": [
+    {
+      "path": "GxC1.npz",
+      "bytes": 2501346,
+      "git_blob_sha1": "5adde8cc6b18a55c23c4391c1442d090d0b7b8b1",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/GxC1.npz"
+    },
+    {
+      "path": "GxC4.npz",
+      "bytes": 21979968,
+      "git_blob_sha1": "847f453d486ed6b5f4c01669a8fa4c08403156c9",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/GxC4.npz"
+    },
+    {
+      "path": "GxR.npz",
+      "bytes": 42843,
+      "git_blob_sha1": "2a6fc3057cbfdc7b636481e9f4d1078a971d37a5",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/GxR.npz"
+    },
+    {
+      "path": "RxC1.npz",
+      "bytes": 2245606,
+      "git_blob_sha1": "ed1801deef1e3a674ee27dae6765347ca65be813",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/RxC1.npz"
+    },
+    {
+      "path": "RxC5.npz",
+      "bytes": 7605517,
+      "git_blob_sha1": "75e157a185555c1649a9eeb98c4f1ba22ff8c114",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/RxC5.npz"
+    },
+    {
+      "path": "genes.txt",
+      "bytes": 10792,
+      "git_blob_sha1": "96f20cd034d9871ef099b8ad54baf40fe600042e",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/genes.txt"
+    },
+    {
+      "path": "meta_c1.csv",
+      "bytes": 475343,
+      "git_blob_sha1": "e8b83f7e5e2d9fd9083039da8911dba95064a8b8",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/meta_c1.csv"
+    },
+    {
+      "path": "meta_c4.csv",
+      "bytes": 420669,
+      "git_blob_sha1": "c8ff48e8c660fb792d2a4a42e768e8d3f964ce8a",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/meta_c4.csv"
+    },
+    {
+      "path": "meta_c5.csv",
+      "bytes": 104754,
+      "git_blob_sha1": "0517662fc07c4eb6462b06ed462c99c7b9b5bea1",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/meta_c5.csv"
+    },
+    {
+      "path": "regions.txt",
+      "bytes": 614999,
+      "git_blob_sha1": "fdb852b14d88a1df323195971850a272653f9567",
+      "source_url": "https://raw.githubusercontent.com/PeterZZQ/scMoMaT/dbd954de4b1be415cdea543baf2856df0fda6992/data/real/MOp_5batches/regions.txt"
+    }
+  ]
+}
