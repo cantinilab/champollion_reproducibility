@@ -2,6 +2,7 @@ import torch
 import wandb
 from tqdm import tqdm
 import math
+from numbers import Real
 
 from semipaired.trainer.base_trainer import Base_trainer
 from semipaired.iot_model.base_iot_model import c_transf_potential
@@ -124,32 +125,49 @@ class Adam_full_trainer(Base_trainer):
         self.train_mode = False
         iot_model.eval()
 
-    def predict(self, iot_model, tau, max_iter_sink=1000, log_n_steps=10):
+    def predict(self, iot_model, tau=1., max_iter_sink=1000, log_n_steps=10,
+                *, tau_x=None, tau_y=None):
         """
-        Predict the plan using the trained iot_model.
+        Predict a balanced, KL-unbalanced, or semi-relaxed entropic OT plan.
+
+        Each side uses ``tau`` unless overridden by ``tau_x`` or ``tau_y``.
+        A value of 1 fixes that marginal;
+        0 < tau < 1 gives a KL penalty rho = epsilon * tau / (1 - tau).
+        Thus (tau_x, tau_y)=(1, .5)
+        fixes the X marginal and relaxes Y. The axes follow X_full/Y_full
+        (RNA/ATAC for MOp), independently of label-transfer direction.
+        Prediction parameters do not change the model's training tau.
         """
+        tau_x = tau if tau_x is None else tau_x
+        tau_y = tau if tau_y is None else tau_y
+        for name, value in (("tau_x", tau_x), ("tau_y", tau_y)):
+            if not isinstance(value, Real) or not 0. < value <= 1.:
+                raise ValueError(f"{name} must satisfy 0 < {name} <= 1, got {value!r}")
+
         prior_cost = None if self.prior_cost is None else self.prior_cost["test"]
         cost = iot_model.get_full_cost(X_full=self.X_unpaired, Y_full=self.Y_unpaired,
                                        prior_cost=prior_cost)
         # Initialize potentials
         n_x = self.X_unpaired.shape[0]
         n_y = self.Y_unpaired.shape[0]
-        g = torch.zeros(n_y, device=self.device)
+        g = torch.zeros(n_y, device=self.device, dtype=self.Y_unpaired.dtype)
         # do sinkhorn loop
         conv_flag = False
         eps = iot_model.epsilon
         for k in range(max_iter_sink):
             f = c_transf_potential(cost=cost.T, potential=g,
                                    log_n=math.log(n_y), eps=eps,
-                                   use_keops=iot_model.use_keops, tau=tau)
+                                   use_keops=iot_model.use_keops, tau=tau_x)
             g = c_transf_potential(cost=cost, potential=f,
                                    log_n=math.log(n_x), eps=eps,
-                                   use_keops=iot_model.use_keops, tau=tau)
-            if (k + 1) % log_n_steps == 0:
+                                   use_keops=iot_model.use_keops, tau=tau_y)
+            if (k + 1) % log_n_steps == 0 or k + 1 == max_iter_sink:
+                # The latest g update satisfies Y's stationarity condition.
+                # Check X against its own hard marginal or KL-damped target.
                 marginal_x = iot_model.get_marginal(f=f, g=g, cost=cost)
-                rho = None if tau == 1. else iot_model.rho(tau=tau)
+                rho = None if tau_x == 1. else iot_model.rho(tau=tau_x)
                 _, err_x = self.log_plan_marginal_mass(marginal_x=marginal_x,
-                                                       balanced=tau == 1.,
+                                                       balanced=tau_x == 1.,
                                                        f=f, rho=rho)
                 conv_flag = err_x < self.sink_tol
                 if conv_flag:

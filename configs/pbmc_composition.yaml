@@ -1,0 +1,17 @@
+# Supplementary Figure 3a: prediction only, using the fitted PBMC model.
+# Paths are relative to the repository; CLI options can override them.
+data: data/pbmc_all/incomplete.h5mu
+run_dir: exp_results/pbmc_all/final_bench_us_v0/iot-_gamma[0.01]/incomplete/seed_822
+output: exp_results/pbmc_composition_tau_grid
+cell_type: classical monocytes
+subsample_seed: 822
+retained_percentages: [0, 25, 50, 75, 100]
+taus: [0.8, 0.9, 0.95, 0.99, 1.0]
+direction: atac_to_rna
+query_tau: 1.0
+max_iter_sink: 1000
+sink_tol: 1.0e-5
+log_n_steps: 10
+# A and the prior-cost normalization stay fixed. No fitting is performed.
+# The original 100% / tau=1 result reached the iteration limit; retain its
+# convergence flag when reproducing the published figure.
