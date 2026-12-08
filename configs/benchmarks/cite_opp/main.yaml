@@ -1,0 +1,27 @@
+# Use this file as configs/main.yaml and the adjacent cite_opp.yaml
+# as configs/cite_opp.yaml, then run python exp_script.py from the repository root.
+exp_name: final_bench_us  # Use final_bench_baselines for a baseline run.
+ds:
+- cite_opp
+# To run only scConfluence, set run_baselines: [scconfluence] and
+# prepared_splits: [split_smallest]; its integration does not use the bridge.
+prepared_splits:
+- split_smallest
+- split_0.05
+- split_0.1
+- split_0.2
+- split_0.4
+- split_0.7
+- split_1.0
+seeds:
+- 822
+- 1356
+- 7503
+- 4027
+- 8459
+description: 'Main OP Cite benchmark: seven bridge sizes, five seeds, gamma=0.01.'
+# Select one of these two lines. A nonempty list runs the selected baselines.
+run_baselines: []  # CHAMPOLLION
+# run_baselines: [midas, seurat, scmomat, scconfluence, multivi]
+test_mode: false
+use_gpu: true

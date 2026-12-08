@@ -1,0 +1,86 @@
+# Main pbmc_all benchmark; source: semi_paired/exp_results/from_pasteur/pbmc_all/final_bench_us_v0.
+# Use this file as configs/pbmc.yaml with the adjacent main.yaml.
+# These settings require the prepared splits listed in main.yaml.
+slurm:
+  prepro_time: 00:30:00
+  iot_time: 01:50:00
+  baseline_time:
+    seurat: 01:00:00
+    midas: 01:50:00
+    scmomat: 01:50:00
+    scconfluence: 01:00:00
+    multivi: 01:50:00
+  mem: 60000
+  cpus_per_task: 10
+  jz_gpu_partition: '#SBATCH -C v100-32g'
+  qos_dev: true
+preprocessing: {}
+run:
+  input_choice:
+    rna:
+      entry: pca
+      n_features: 8000
+    atac:
+      entry: pca
+      n_features: 30000
+    use_prior: true
+  iOT:
+    warm_start: false
+    optim_method: adam
+    problem:
+      use_keops: false
+      epsilon: 1.0
+      gamma: 0.01
+      lamb: 20.0
+      tau: 1.0
+      semi_discrete: true
+      regularization: lasso
+    train:
+      max_iter: 300000
+      lr: 0.001
+      sink_tol: 0.001
+      log_n_steps: 40
+      n_iter_sink: 1
+      monitor_gradient_norm: true
+      gradient_norm_tol: 0.001
+    predict:
+      tau: 1
+      max_iter_sink: 1000
+      log_n_steps: 10
+      tau_x: null
+      tau_y: null
+  # Historical label order, expressed in the current annotation schema.
+  eval:
+    cell_type_order:
+      celltype:
+      - CD56 (bright) NK cells
+      - CD56 (dim) NK cells
+      - MAIT T cells
+      - effector CD8 T cells
+      - memory CD4 T cells
+      - naive CD4 T cells
+      - naive CD8 T cells
+      - classical monocytes
+      - intermediate monocytes
+      - non-classical monocytes
+      - myeloid DC
+      - plasmacytoid DC
+      - memory B cells
+      - naive B cells
+    n_samples: null
+    lbl_names:
+    - celltype
+  test_mode: false
+clean:
+  rm_cost: false
+  rm_A: false
+  rm_potentials: false
+  rm_plan: false
+  rm_data: false
+  rm_feature_names: true
+  rm_baseline_outputs: false
+variants: {}
+# Keep the original iot-_gamma[0.01] output directory, with only the plotted gamma.
+grid:
+  iOT|problem|gamma:
+  - 0.01
