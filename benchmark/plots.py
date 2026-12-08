@@ -68,7 +68,7 @@ def get_aggreg_matrix(heat_mtx, celltypes, ctypes_ordered, celltypes_2,
 
 
 def plot_ctype_dist_mtx(heat_mtx, celltypes, ctypes_ordered, celltypes_2,
-                        ctypes_ordered_2, cbar_label, save_path=None,
+                        ctypes_ordered_2, cbar_label=None, save_path=None,
                         reduction="median", figsize=(6, 6), x_rotation=45, x_ha="right"):
     ctype_dist, ctypes_ordered, ctypes_ordered_2 = get_aggreg_matrix(
         heat_mtx=heat_mtx, celltypes=celltypes, ctypes_ordered=ctypes_ordered,
@@ -80,7 +80,8 @@ def plot_ctype_dist_mtx(heat_mtx, celltypes, ctypes_ordered, celltypes_2,
                   ha=x_ha)
     ax.set_yticks(np.arange(len(ctypes_ordered)), ctypes_ordered, rotation=0)
     cbar = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04, location="right")
-    cbar.set_label(cbar_label)
+    if cbar_label is not None:
+        cbar.set_label(cbar_label)
     if save_path is not None:
         fig.savefig(save_path, bbox_inches="tight")
         plt.close("all")

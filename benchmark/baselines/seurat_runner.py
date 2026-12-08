@@ -1,8 +1,10 @@
 import os
-import scanpy as sc
+from pathlib import Path
+import shlex
+import subprocess
+
 from anndata import AnnData
 from mudata import MuData
-import subprocess
 
 
 class SeuratRunner:
@@ -41,13 +43,32 @@ class SeuratRunner:
 
     def run(self):
         # use R conda environment and temporarily modify PATH for the subprocess call
-        conda_env_path = "/pasteur/zeus/projets/p02/ml4ig_hot/Users/jsamaran/miniforge3/envs/rseurat_env/bin"
+        conda_env_path = "/pasteur/helix/projects/ml4ig_hot/Users/jsamaran/miniforge3/envs/rseurat_env_helix/bin"
+        rscript = os.environ.get("SEURAT_RSCRIPT", os.path.join(conda_env_path, "Rscript"))
         env = os.environ.copy()
-        env["PATH"] = f"{conda_env_path}:{env['PATH']}"
-        _ = subprocess.call(
-            "Rscript --vanilla ./benchmark/baselines/Seurat.R {} {} {}"
-            .format(self.mod2.upper(), self.save_dir, self.seed),
-            shell=True, env=env)
+        env["PATH"] = f"{os.path.dirname(rscript)}:{env.get('PATH', '')}"
+        save_dir = Path(self.save_dir).resolve()
+        log_path = save_dir / "seurat.log"
+        command = [
+            rscript, "--vanilla", str(Path(__file__).with_name("Seurat.R").resolve()),
+            self.mod2.upper(), str(save_dir), str(self.seed),
+        ]
+        print(f"Seurat R output: {log_path}", flush=True)
+        with log_path.open("w", encoding="utf-8") as log:
+            log.write(f"Command: {shlex.join(command)}\nWorking directory: {Path.cwd()}\n\n")
+            log.flush()
+            try:
+                subprocess.run(
+                    command, stdout=log, stderr=subprocess.STDOUT,
+                    env=env, check=True,
+                )
+            except (OSError, subprocess.CalledProcessError) as exc:
+                log.write(f"\nSeurat R execution failed: {exc}\n")
+                raise RuntimeError(
+                    f"Seurat R execution failed: {exc}. "
+                    f"See {log_path}. Exported inputs were kept."
+                ) from exc
+            log.write("\nSeurat R completed successfully (exit code 0).\n")
         if self.rm_data:
             for file in ["bridge.h5mu",
                          "mod1.h5ad",

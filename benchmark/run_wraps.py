@@ -433,7 +433,7 @@ def get_split_metric_plots(save_path, plan, cost, labels, lbl_names,
                                     ctypes_ordered=ctp_order["x"][annot_name],
                                     celltypes_2=labels["y"][annot_name],
                                     ctypes_ordered_2=ctp_order["y"][annot_name],
-                                    reduction="sum",
+                                    reduction="sum", cbar_label="Plan mass",
                                     save_path=os.path.join(save_path,
                                                            f"{prefix}_plan_ctp.png")))
             plots[f"Celltype {prefix} cost {annot_name}"] = (
@@ -441,7 +441,7 @@ def get_split_metric_plots(save_path, plan, cost, labels, lbl_names,
                                     ctypes_ordered=ctp_order["x"][annot_name],
                                     celltypes_2=labels["y"][annot_name],
                                     ctypes_ordered_2=ctp_order["y"][annot_name],
-                                    reduction="median",
+                                    reduction="median", cbar_label="Median cost",
                                     save_path=os.path.join(save_path,
                                                            f"{prefix}_cost_ctp.png")))
 
@@ -856,6 +856,9 @@ def eval_baseline_wrap(save_path, second_modality, custom_ctp_pred,
         x_mask=~x_paired_mask, y_mask=~y_paired_mask,
         x_pairs_idx=x_test_pairs, y_pairs_idx=y_test_pairs,
         n_samples=n_samples, return_spl_idx=True))
+    metrics = ["accuracy"]
+    if len(x_test_pairs) > 0:
+        metrics += ["foscttm", "ctp_foscttm"]
     labels = {"x": {annot_name: annot[~x_paired_mask][x_spl_idx]
                     for annot_name, annot in labels["x"].items()},
               "y": {annot_name: annot[~y_paired_mask][y_spl_idx]
@@ -896,8 +899,11 @@ def eval_baseline_wrap(save_path, second_modality, custom_ctp_pred,
             ctypes = np.array(seurat_pred_labels.columns)
             pred_idx = np.argmax(seurat_pred_labels.values, axis=1)
             seurat_pred_labels = ctypes[pred_idx]
+            pair_indices = y_test_pairs if direction == "x2y" else x_test_pairs
+            if len(pair_indices) > 0:
+                seurat_pred_labels = seurat_pred_labels[pair_indices]
             # hardcoded here for cell type only
-            predicted_labels_i["celltype"][""] = seurat_pred_labels[y_test_pairs]
+            predicted_labels_i["celltype"][""] = seurat_pred_labels
 
         # plot confusion matrix only for test
         for annot_name, pred_dict in predicted_labels_i.items():
@@ -914,8 +920,7 @@ def eval_baseline_wrap(save_path, second_modality, custom_ctp_pred,
         results[direction].update(eval_distance_labels(distance=D_ij,
                                                        labels_i=labels_i,
                                                        labels_j=labels_j,
-                                                       metrics=["accuracy", "foscttm",
-                                                                "ctp_foscttm"],
+                                                       metrics=metrics,
                                                        predicted_labels_i=predicted_labels_i,
                                                        prefix=None))
 

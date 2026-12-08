@@ -54,8 +54,9 @@ class MidasRunner:
                 sc.pp.normalize_total(mdata[mod], inplace=True, target_sum=1e4)
                 sc.pp.log1p(mdata[mod])
                 # keep 4000 hvg genes like in the single cell best practices example
-                sc.pp.highly_variable_genes(mdata[mod], n_top_genes=4000,
-                                            flavor="seurat_v3",
+                sc.pp.highly_variable_genes(mdata[mod],
+                                            n_top_genes=min(4000, mdata[mod].n_vars),
+                                            flavor="seurat",
                                             batch_key="batch",
                                             subset=True)
             elif mod == "atac":
@@ -133,9 +134,9 @@ class MidasRunner:
                 )
                 # data_config[-1][mod] = mtx_path
         # #   Note: create mtx files for unpaired batches
-        unpaired_batches = mdata[modalities[0]][~self.x_pair_mask].obs["batch"].unique()
-        for batch in unpaired_batches:
-            for mod in modalities:
+        for mod, pair_mask in zip(modalities, [self.x_pair_mask, self.y_pair_mask]):
+            unpaired_batches = mdata[mod][~pair_mask].obs["batch"].unique()
+            for batch in unpaired_batches:
                 batch_save_name = f"unpaired_{batch}_{mod}"
                 self.batch_list.append(batch_save_name)
                 # Note: make an extra 'mat' directory to accomodate new version of scmidas input format.
@@ -144,9 +145,7 @@ class MidasRunner:
                 # Note: create a blank directory since there is no mask in this task
                 os.makedirs(os.path.join(self.data_dir, batch_save_name, 'mask'),
                             exist_ok=True)
-                batch_mask = (mdata[mod].obs["batch"] == batch) & \
-                             (~self.x_pair_mask if mod == modalities[0]
-                              else ~self.y_pair_mask)
+                batch_mask = (mdata[mod].obs["batch"] == batch) & ~pair_mask
                 # write the mtx files
                 mod_data = pd.DataFrame(mdata[mod][batch_mask].X,
                                         index=mdata[mod][batch_mask].obs_names,
